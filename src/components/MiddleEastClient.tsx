@@ -365,9 +365,9 @@ export default function MiddleEastClient() {
                 Middle East Tech &amp; IT Jobs — Remote, Hybrid &amp; On-site
               </h1>
               <p className="text-slate-400 text-sm mt-0.5">
-                Dubai, Abu Dhabi, Riyadh, Jeddah, Doha &amp; MENA hubs (Careem, Talabat, Tabby,
-                Property Finder, Kitopi, Dubizzle, Checkout.com, Databricks, Cloudflare, Stripe,
-                Datadog &amp; more)
+                Dubai, Abu Dhabi, Riyadh, Jeddah, Doha, Cairo &amp; Amman hubs (Bybit, Binance,
+                Delivery Hero / Talabat, Elastic, Tamara, Careem, Sutherland, MongoDB, Databricks,
+                GitLab, Stripe, Datadog &amp; more)
               </p>
             </div>
 

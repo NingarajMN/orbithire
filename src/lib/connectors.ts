@@ -319,6 +319,8 @@ const GREENHOUSE_COMPANIES: Array<{ slug: string; name: string; indiaHub?: boole
   { slug: "zenoti", name: "Zenoti", indiaHub: true },
   { slug: "highradius", name: "HighRadius", indiaHub: true },
   // Middle East (UAE / Saudi Arabia / Qatar / MENA) Tech Companies
+  { slug: "bybit", name: "Bybit (Dubai HQ)", meHub: true },
+  { slug: "binance", name: "Binance (MENA)", meHub: true },
   { slug: "tamara", name: "Tamara", meHub: true },
   { slug: "careem", name: "Careem", meHub: true },
   { slug: "talabat", name: "Talabat", meHub: true },
@@ -360,7 +362,7 @@ async function fetchGreenhouseBoards(): Promise<RawJob[]> {
       }
 
       const selected = [
-        ...meJobs.slice(0, 40),
+        ...meJobs.slice(0, 75),
         ...inJobs.slice(0, 60),
         ...remoteJobs.slice(0, 15),
       ];
@@ -422,6 +424,8 @@ const SMARTRECRUITERS_COMPANIES: Array<{
     countries: [
       { code: "in", isIndia: true },
       { code: "ae", isMe: true },
+      { code: "eg", isMe: true },
+      { code: "jo", isMe: true },
       { code: "us" },
     ],
   },
@@ -504,7 +508,7 @@ async function fetchSmartRecruitersBoards(): Promise<RawJob[]> {
 
   const results = await Promise.allSettled(
     queries.map(async (q) => {
-      const limit = q.isIndia ? 80 : 50;
+      const limit = q.isIndia || q.isMe ? 80 : 50;
       const url = `https://api.smartrecruiters.com/v1/companies/${q.slug}/postings?limit=${limit}&country=${q.country}`;
       const data = await fetchJsonWithTimeout(url);
       if (!Array.isArray(data?.content)) return [];
